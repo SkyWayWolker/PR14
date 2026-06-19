@@ -1,0 +1,118 @@
+#include
+#include
+
+void processEvenOdd(const int* arr, int size) {
+if (size <= 0 || arr == nullptr) {
+std::cout << "Масив порожній або некоректний.\n";
+return;
+}
+
+int sumEven = 0, countEven = 0;
+int sumOdd = 0, countOdd = 0;
+
+for (const int* ptr = arr; ptr < arr + size; ++ptr) {
+    if (*ptr % 2 == 0) {
+        sumEven += *ptr;
+        countEven++;
+    } else {
+        sumOdd += *ptr;
+        countOdd++;
+    }
+}
+
+std::cout << "\n--- Результат функції 1 (Парні/Непарні) ---\n";
+if (countEven > 0) {
+    std::cout << "Середнє значення парних елементів: " << static_cast<double>(sumEven) / countEven << "\n";
+} else {
+    std::cout << "Парних елементів немає.\n";
+}
+
+if (countOdd > 0) {
+    std::cout << "Середнє значення непарних елементів: " << static_cast<double>(sumOdd) / countOdd << "\n";
+} else {
+    std::cout << "Непарних елементів немає.\n";
+}
+}
+
+void findMinMaxStrings(const std::string* arr, int size) {
+if (size <= 0 || arr == nullptr) {
+std::cout << "Масив порожній або некоректний.\n";
+return;
+}
+
+const std::string* shortest = arr;
+const std::string* longest = arr;
+
+for (const std::string* ptr = arr + 1; ptr < arr + size; ++ptr) {
+    if (ptr->length() < shortest->length()) {
+        shortest = ptr;
+    }
+    if (ptr->length() > longest->length()) {
+        longest = ptr;
+    }
+}
+
+std::cout << "\n--- Результат функції 2 (Рядки) ---\n";
+std::cout << "Найкоротший рядок: \"" << *shortest << "\" (Розмір: " << shortest->length() << ")\n";
+std::cout << "Найдовший рядок: \"" << *longest << "\" (Розмір: " << longest->length() << ")\n";
+}
+
+void calculateReverseSum(const double* arr, int size) {
+if (size <= 0 || arr == nullptr) {
+std::cout << "Масив порожній або некоректний.\n";
+return;
+}
+
+double sum = 0.0;
+
+std::cout << "\n--- Результат функції 3 (Зворотна сума) ---\n";
+std::cout << "Елементи у зворотному порядку: ";
+
+for (const double* ptr = arr + size - 1; ptr >= arr; --ptr) {
+    std::cout << *ptr << " ";
+    sum += *ptr;
+}
+
+std::cout << "\nСума елементів: " << sum << "\n";
+}
+
+int main() {
+int size1;
+std::cout << "Введіть розмір масиву цілих чисел: ";
+std::cin >> size1;
+
+int* arr1 = new int[size1];
+std::cout << "Введіть " << size1 << " цілих чисел:\n";
+for (int i = 0; i < size1; ++i) {
+    std::cin >> arr1[i];
+}
+processEvenOdd(arr1, size1);
+delete[] arr1;
+
+int size2;
+std::cout << "\nВведіть розмір масиву рядків: ";
+std::cin >> size2;
+std::cin.ignore(); 
+
+std::string* arr2 = new std::string[size2];
+std::cout << "Введіть " << size2 << " рядків:\n";
+for (int i = 0; i < size2; ++i) {
+    std::getline(std::cin, arr2[i]);
+}
+findMinMaxStrings(arr2, size2);
+delete[] arr2;
+
+int size3;
+std::cout << "\nВведіть розмір масиву чисел з плаваючою крапкою: ";
+std::cin >> size3;
+
+double* arr3 = new double[size3];
+std::cout << "Введіть " << size3 << " чисел:\n";
+for (int i = 0; i < size3; ++i) {
+    std::cin >> arr3[i];
+}
+calculateReverseSum(arr3, size3);
+delete[] arr3;
+
+return 0;
+}
